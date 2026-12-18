@@ -1,0 +1,98 @@
+[
+  {
+    "document_id": "KB-001",
+    "title": "Refund Policy — Physical Products",
+    "category": "Refunds and Returns",
+    "source_reference": "DEMO-POLICY-REFUND-001",
+    "is_fictional_demo": true,
+    "content": "NovaCart Demonstration Policy (Fictional — For Portfolio Use Only). Physical products purchased directly from NovaCart are eligible for a full refund if returned within 30 calendar days of delivery (45 calendar days for active NovaCart Plus members). Returned items must be in unused or gently tested condition with original packaging, manuals, and accessories included. Refunds are issued only to the original payment method within 5 to 7 business days after the returned item passes warehouse inspection. Original expedited shipping fees are non-refundable unless the return is due to a shipping error or a defective product. Opened consumable accessories (such as foam ear tips) are not eligible for a refund unless defective on arrival. Note: Support assistants cannot issue refunds directly; eligible refund requests must be submitted through the Returns Portal or approved by a human support agent."
+  },
+  {
+    "document_id": "KB-002",
+    "title": "Refund Policy — Digital Subscriptions and Partial Refunds",
+    "category": "Refunds and Returns",
+    "source_reference": "DEMO-POLICY-REFUND-002",
+    "is_fictional_demo": true,
+    "content": "NovaCart Demonstration Policy (Fictional — For Portfolio Use Only). Annual NovaCart Plus subscriptions may be refunded in full within 14 calendar days of initial purchase or renewal if no Plus expedited shipping perks were used during that billing period. Monthly NovaCart Plus subscriptions are non-refundable for the current billing cycle once charged, but cancelling stops future renewals. Partial refunds of 15% to 50% may be approved by a human support agent for physical items returned with missing accessories, damaged retail boxes, or visible wear beyond normal inspection. Gift cards and promotional store credits cannot be redeemed for cash or refunded. Processing time for approved digital refunds is 3 to 5 business days depending on the customer's bank."
+  },
+  {
+    "document_id": "KB-003",
+    "title": "Shipping Policy — Domestic Delivery Options and Timelines",
+    "category": "Shipping and Delivery",
+    "source_reference": "DEMO-POLICY-SHIP-001",
+    "is_fictional_demo": true,
+    "content": "NovaCart Demonstration Policy (Fictional — For Portfolio Use Only). Orders placed before 2:00 PM Eastern Time on business days are processed the same day; orders placed after 2:00 PM ET or on weekends/holidays ship the next business day. Standard domestic shipping takes 4 to 6 business days and costs $5.99, or is free on orders of $50 or more. Express domestic shipping takes 2 business days and costs $14.99 (free for NovaCart Plus members on eligible items). Overnight shipping takes 1 business day and costs $29.99. Tracking numbers are emailed automatically once the carrier scans the parcel. Please allow up to 24 hours for tracking links to display carrier movement."
+  },
+  {
+    "document_id": "KB-004",
+    "title": "Shipping Policy — International Orders, Delays, and Lost Packages",
+    "category": "Shipping and Delivery",
+    "source_reference": "DEMO-POLICY-SHIP-002",
+    "is_fictional_demo": true,
+    "content": "NovaCart Demonstration Policy (Fictional — For Portfolio Use Only). International shipping is available to Canada, the United Kingdom, and selected European Union countries, with estimated transit times of 8 to 14 business days. Import duties, VAT, and customs brokerage fees are not included in checkout totals unless explicitly marked as DDP (Delivered Duty Paid). If a domestic package shows no tracking update for 5 consecutive business days, or an international package shows no update for 10 business days, customers may request a carrier trace through a human support agent. Packages marked 'Delivered' but missing must be reported within 7 calendar days so the support team can open a carrier investigation. Delivery address changes are only possible before an order enters 'Packed' status."
+  },
+  {
+    "document_id": "KB-005",
+    "title": "Payment Policy — Accepted Methods, Billing Cycles, and Failed Payments",
+    "category": "Billing",
+    "source_reference": "DEMO-POLICY-PAY-001",
+    "is_fictional_demo": true,
+    "content": "NovaCart Demonstration Policy (Fictional — For Portfolio Use Only). NovaCart accepts Visa, Mastercard, American Express, Discover, Apple Pay, Google Pay, PayPal, and NovaCart Gift Cards. Cryptocurrency, checks, and cash-on-delivery are not accepted. NovaCart Plus subscriptions auto-renew on the same calendar day each month ($9.99/month) or year ($89/year) until cancelled. If a renewal payment fails, the system automatically retries the payment 3 times over 7 calendar days and sends email reminders. If all retries fail, the membership pauses without penalty and can be reactivated once a valid payment method is added. Downloadable PDF invoices and receipts are available under Account > Billing History. Customers noticing duplicate pending charges should wait 2 to 3 business days for bank authorization holds to clear before contacting billing support."
+  },
+  {
+    "document_id": "KB-006",
+    "title": "Account Management — Profile Updates, Passwords, and Account Deletion",
+    "category": "Account Management",
+    "source_reference": "DEMO-POLICY-ACCT-001",
+    "is_fictional_demo": true,
+    "content": "NovaCart Demonstration Policy (Fictional — For Portfolio Use Only). Customers can update their email address, shipping addresses, and notification preferences under Account > Profile Settings. Changing an account email requires clicking a verification link sent to the new address within 24 hours. Password reset links expire after 30 minutes and can be requested from the sign-in page using 'Forgot Password'. Two-factor authentication (2FA) via authenticator app or SMS can be enabled under Account > Security. To permanently delete an account and associated personal profile data, customers must submit a deletion request via Account > Privacy or contact a human support agent for identity verification; deletion completes within 15 business days, though anonymized invoice records are retained where required by tax law. Support assistants cannot modify or delete customer accounts directly."
+  },
+  {
+    "document_id": "KB-007",
+    "title": "Product Warranty — Coverage, Duration, and Claim Process",
+    "category": "Product Information",
+    "source_reference": "DEMO-POLICY-WARR-001",
+    "is_fictional_demo": true,
+    "content": "NovaCart Demonstration Policy (Fictional — For Portfolio Use Only). All NovaCart-branded electronics (including AuraBuds earbuds, PulseWatch smartwatches, DockPro USB-C hubs, and SwiftKey mechanical keyboards) include a 1-year limited manufacturer warranty from the delivery date covering defects in materials and workmanship under normal use. NovaCart Plus members receive an automatic 6-month warranty extension (18 months total) on eligible NovaCart-branded hardware. The warranty does not cover accidental drops, liquid damage, unauthorized repairs, cosmetic scratches, or normal battery capacity wear below normal usage thresholds. To file a warranty claim, provide the order ID, device serial number, and a brief description or photo of the issue. Approved claims receive a free repair, replacement unit, or equivalent store credit if discontinued."
+  },
+  {
+    "document_id": "KB-008",
+    "title": "Cancellation Policy — Orders and Subscriptions",
+    "category": "Billing",
+    "source_reference": "DEMO-POLICY-CANCEL-001",
+    "is_fictional_demo": true,
+    "content": "NovaCart Demonstration Policy (Fictional — For Portfolio Use Only). Physical product orders can be cancelled free of charge within 1 hour of purchase, or any time before the order status changes to 'Packed' in Order History. Once an order is 'Packed' or 'Shipped', it can no longer be cancelled and must instead follow the standard Return Policy after delivery. NovaCart Plus subscriptions can be cancelled anytime under Account > Membership > Manage Plan. Cancelling a subscription takes effect at the end of the current paid billing period, so members keep access to benefits until that date. Note: Automated support assistants cannot cancel orders or subscriptions directly; customers must cancel in their account dashboard or request help from a human agent."
+  },
+  {
+    "document_id": "KB-009",
+    "title": "Technical Troubleshooting — Sign-In, App Crashes, and Firmware Updates",
+    "category": "Technical Support",
+    "source_reference": "DEMO-POLICY-TECH-001",
+    "is_fictional_demo": true,
+    "content": "NovaCart Demonstration Policy (Fictional — For Portfolio Use Only). If the NovaCart mobile app crashes or freezes: (1) force-close the app and confirm you are running the latest version from the App Store or Google Play, (2) clear the app cache in device settings, and (3) restart the phone. If you cannot sign in, verify that Caps Lock is off, check whether 2FA SMS delivery is delayed by up to 2 minutes, or request a fresh password reset link (older links invalidate after 30 minutes). For AuraBuds or PulseWatch firmware updates that stall at 99%, keep the device above 50% battery, keep your phone within 1 meter, and disable battery-saver mode during the update. If issues persist after these steps, collect the app version, OS version, and error message and escalate to a human technical support agent."
+  },
+  {
+    "document_id": "KB-010",
+    "title": "Technical Troubleshooting — Bluetooth Pairing, Sync, and Charging Issues",
+    "category": "Technical Support",
+    "source_reference": "DEMO-POLICY-TECH-002",
+    "is_fictional_demo": true,
+    "content": "NovaCart Demonstration Policy (Fictional — For Portfolio Use Only). For AuraBuds or PulseWatch Bluetooth pairing problems: forget the device in your phone's Bluetooth settings, toggle Bluetooth off for 10 seconds, then hold the charging case button (AuraBuds) or side crown (PulseWatch) for 8 seconds until the indicator flashes blue to re-enter pairing mode. If only one earbud produces audio, place both earbuds in the charging case for 15 seconds, close the lid, and reconnect. For charging issues, inspect the USB-C port for lint, test with a known-working 5V/2A cable and wall adapter, and avoid uncertified fast chargers above 30W on wearable docks. If a device fails to charge after trying a second cable and outlet, submit a warranty check request with the serial number."
+  },
+  {
+    "document_id": "KB-011",
+    "title": "Return Policy — Step-by-Step Return Instructions and Restocking Rules",
+    "category": "Refunds and Returns",
+    "source_reference": "DEMO-POLICY-RETURN-001",
+    "is_fictional_demo": true,
+    "content": "NovaCart Demonstration Policy (Fictional — For Portfolio Use Only). To start a return, go to Account > Orders, select the eligible item, choose a return reason, and download the prepaid return shipping label (free for defective items, wrong items sent, and NovaCart Plus members; otherwise a $6.99 label fee is deducted from the refund). Pack the item securely in its original box or an equivalent sturdy carton and drop it off with the assigned carrier within 10 business days of label creation. Return labels expire after 14 calendar days. Exchanges for a different color or size are processed as a standard return plus a new order to reserve inventory immediately. Final-sale clearance items marked 'Final Sale' on the product page cannot be returned unless defective on arrival."
+  },
+  {
+    "document_id": "KB-012",
+    "title": "Product Information — NovaCart Plus Membership and Hardware Compatibility",
+    "category": "Product Information",
+    "source_reference": "DEMO-POLICY-PROD-001",
+    "is_fictional_demo": true,
+    "content": "NovaCart Demonstration Policy (Fictional — For Portfolio Use Only). NovaCart Plus costs $9.99 per month or $89 per year (saving over 25% annually) and includes free 2-day Express domestic shipping on eligible items, an extended 45-day return window, free standard return shipping labels, and an extra 6 months of warranty coverage on NovaCart-branded electronics (18 months total). Hardware compatibility summary: AuraBuds earbuds support Bluetooth 5.3 on iOS 15+, Android 10+, macOS, and Windows 10/11. PulseWatch requires iOS 15+ or Android 10+ and is rated IP68 water-resistant for splashes and shallow swimming (not scuba diving). DockPro USB-C hubs require a host port supporting DisplayPort Alt Mode for 4K external monitor output. SwiftKey mechanical keyboards work wired via USB-C or wirelessly via 2.4 GHz dongle and Bluetooth."
+  }
+]

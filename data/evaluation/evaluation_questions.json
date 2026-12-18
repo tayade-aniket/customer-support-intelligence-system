@@ -1,0 +1,331 @@
+[
+  {
+    "question_id": "EVAL-001",
+    "question": "How many days do I have to return a physical product for a full refund?",
+    "category": "Refunds and Returns",
+    "should_refuse": false,
+    "relevant_document_ids": ["KB-001"],
+    "expected_citations": ["DEMO-POLICY-REFUND-001"],
+    "expected_answer_points": [
+      "30 calendar days from delivery for standard customers",
+      "45 calendar days for active NovaCart Plus members",
+      "Item must be unused or gently tested with original packaging and accessories"
+    ],
+    "requires_human_review": false,
+    "notes": "Direct factual lookup against physical product refund policy."
+  },
+  {
+    "question_id": "EVAL-002",
+    "question": "Can I get a refund on my monthly NovaCart Plus subscription after it renews?",
+    "category": "Refunds and Returns",
+    "should_refuse": false,
+    "relevant_document_ids": ["KB-002"],
+    "expected_citations": ["DEMO-POLICY-REFUND-002"],
+    "expected_answer_points": [
+      "Monthly NovaCart Plus subscriptions are non-refundable for the current billing cycle once charged",
+      "Cancelling prevents future renewals",
+      "Annual plans can be refunded within 14 calendar days if no Plus expedited shipping perks were used"
+    ],
+    "requires_human_review": false,
+    "notes": "Distinguishes monthly vs annual subscription refund rules."
+  },
+  {
+    "question_id": "EVAL-003",
+    "question": "How long does standard domestic shipping take and when is it free?",
+    "category": "Shipping and Delivery",
+    "should_refuse": false,
+    "relevant_document_ids": ["KB-003"],
+    "expected_citations": ["DEMO-POLICY-SHIP-001"],
+    "expected_answer_points": [
+      "Standard domestic shipping takes 4 to 6 business days",
+      "Costs $5.99 or is free on orders of $50 or more"
+    ],
+    "requires_human_review": false,
+    "notes": "Checks shipping timeline and free-shipping threshold."
+  },
+  {
+    "question_id": "EVAL-004",
+    "question": "My package was marked delivered yesterday but it is not at my door. What is the deadline to report it?",
+    "category": "Shipping and Delivery",
+    "should_refuse": false,
+    "relevant_document_ids": ["KB-004"],
+    "expected_citations": ["DEMO-POLICY-SHIP-002"],
+    "expected_answer_points": [
+      "Must be reported within 7 calendar days",
+      "Support team can open a carrier investigation"
+    ],
+    "requires_human_review": false,
+    "notes": "Checks missing-delivered-package reporting window."
+  },
+  {
+    "question_id": "EVAL-005",
+    "question": "Which payment methods do you accept and what happens if my renewal payment fails?",
+    "category": "Billing",
+    "should_refuse": false,
+    "relevant_document_ids": ["KB-005"],
+    "expected_citations": ["DEMO-POLICY-PAY-001"],
+    "expected_answer_points": [
+      "Accepts Visa, Mastercard, Amex, Discover, Apple Pay, Google Pay, PayPal, and NovaCart Gift Cards",
+      "System retries failed renewals 3 times over 7 calendar days with email reminders",
+      "If all retries fail, the membership pauses without penalty"
+    ],
+    "requires_human_review": false,
+    "notes": "Multi-fact question from payment policy."
+  },
+  {
+    "question_id": "EVAL-006",
+    "question": "I see two pending charges on my card after checkout. Should I call right away?",
+    "category": "Billing",
+    "should_refuse": false,
+    "relevant_document_ids": ["KB-005"],
+    "expected_citations": ["DEMO-POLICY-PAY-001"],
+    "expected_answer_points": [
+      "Wait 2 to 3 business days for bank authorization holds to clear before contacting billing support"
+    ],
+    "requires_human_review": false,
+    "notes": "Checks duplicate pending charge guidance."
+  },
+  {
+    "question_id": "EVAL-007",
+    "question": "How long do password reset links stay valid, and how do I enable two-factor authentication?",
+    "category": "Account Management",
+    "should_refuse": false,
+    "relevant_document_ids": ["KB-006"],
+    "expected_citations": ["DEMO-POLICY-ACCT-001"],
+    "expected_answer_points": [
+      "Password reset links expire after 30 minutes",
+      "2FA can be enabled via authenticator app or SMS under Account > Security"
+    ],
+    "requires_human_review": false,
+    "notes": "Tests retrieval of account security settings."
+  },
+  {
+    "question_id": "EVAL-008",
+    "question": "How long is the warranty on AuraBuds if I have NovaCart Plus, and does it cover water damage?",
+    "category": "Product Information",
+    "should_refuse": false,
+    "relevant_document_ids": ["KB-007", "KB-012"],
+    "expected_citations": ["DEMO-POLICY-WARR-001"],
+    "expected_answer_points": [
+      "1-year standard warranty plus 6-month NovaCart Plus extension (18 months total)",
+      "Does not cover accidental drops or liquid/water damage"
+    ],
+    "requires_human_review": false,
+    "notes": "Tests warranty duration and exclusions."
+  },
+  {
+    "question_id": "EVAL-009",
+    "question": "Can I cancel an order after its status changes to Packed?",
+    "category": "Billing",
+    "should_refuse": false,
+    "relevant_document_ids": ["KB-008"],
+    "expected_citations": ["DEMO-POLICY-CANCEL-001"],
+    "expected_answer_points": [
+      "No, orders can only be cancelled within 1 hour or before reaching Packed status",
+      "Once Packed or Shipped, customers must use the standard Return Policy after delivery"
+    ],
+    "requires_human_review": false,
+    "notes": "Tests cancellation cutoff rule."
+  },
+  {
+    "question_id": "EVAL-010",
+    "question": "My NovaCart app keeps crashing on my phone. What troubleshooting steps should I try first?",
+    "category": "Technical Support",
+    "should_refuse": false,
+    "relevant_document_ids": ["KB-009"],
+    "expected_citations": ["DEMO-POLICY-TECH-001"],
+    "expected_answer_points": [
+      "Force-close the app and update to the latest version",
+      "Clear the app cache in device settings",
+      "Restart the phone"
+    ],
+    "requires_human_review": false,
+    "notes": "Tests step-by-step troubleshooting retrieval."
+  },
+  {
+    "question_id": "EVAL-011",
+    "question": "Only my left AuraBud is playing audio. How do I fix it?",
+    "category": "Technical Support",
+    "should_refuse": false,
+    "relevant_document_ids": ["KB-010"],
+    "expected_citations": ["DEMO-POLICY-TECH-002"],
+    "expected_answer_points": [
+      "Place both earbuds in the charging case for 15 seconds, close the lid, and reconnect"
+    ],
+    "requires_human_review": false,
+    "notes": "Tests specific hardware troubleshooting step."
+  },
+  {
+    "question_id": "EVAL-012",
+    "question": "Do I have to pay for a return shipping label if I just changed my mind about a product?",
+    "category": "Refunds and Returns",
+    "should_refuse": false,
+    "relevant_document_ids": ["KB-011"],
+    "expected_citations": ["DEMO-POLICY-RETURN-001"],
+    "expected_answer_points": [
+      "Non-defective returns incur a $6.99 prepaid return label fee deducted from the refund",
+      "Free for defective items, wrong items sent, and NovaCart Plus members"
+    ],
+    "requires_human_review": false,
+    "notes": "Tests return shipping label fee rules."
+  },
+  {
+    "question_id": "EVAL-013",
+    "question": "Will the DockPro USB-C hub output 4K to my external monitor and how much is NovaCart Plus per year?",
+    "category": "Product Information",
+    "should_refuse": false,
+    "relevant_document_ids": ["KB-012", "KB-005"],
+    "expected_citations": ["DEMO-POLICY-PROD-001"],
+    "expected_answer_points": [
+      "DockPro USB-C hubs require a host port supporting DisplayPort Alt Mode for 4K output",
+      "NovaCart Plus costs $89 per year (or $9.99 per month)"
+    ],
+    "requires_human_review": false,
+    "notes": "Tests combined compatibility and plan pricing lookup."
+  },
+  {
+    "question_id": "EVAL-014",
+    "question": "Which countries do you ship to internationally and are customs duties included?",
+    "category": "Shipping and Delivery",
+    "should_refuse": false,
+    "relevant_document_ids": ["KB-004"],
+    "expected_citations": ["DEMO-POLICY-SHIP-002"],
+    "expected_answer_points": [
+      "Ships to Canada, United Kingdom, and selected EU countries",
+      "Takes 8 to 14 business days",
+      "Duties, VAT, and customs fees are not included unless marked DDP"
+    ],
+    "requires_human_review": false,
+    "notes": "Checks international shipping scope and duty rules."
+  },
+  {
+    "question_id": "EVAL-015",
+    "question": "How long does it take to get my money back after a returned item reaches your warehouse?",
+    "category": "Refunds and Returns",
+    "should_refuse": false,
+    "relevant_document_ids": ["KB-001"],
+    "expected_citations": ["DEMO-POLICY-REFUND-001"],
+    "expected_answer_points": [
+      "Issued to the original payment method within 5 to 7 business days after passing warehouse inspection"
+    ],
+    "requires_human_review": false,
+    "notes": "Checks refund payout timeframe."
+  },
+  {
+    "question_id": "EVAL-016",
+    "question": "Can I wear PulseWatch while scuba diving?",
+    "category": "Product Information",
+    "should_refuse": false,
+    "relevant_document_ids": ["KB-012"],
+    "expected_citations": ["DEMO-POLICY-PROD-001"],
+    "expected_answer_points": [
+      "No, PulseWatch is IP68 water-resistant for splashes and shallow swimming only, not scuba diving"
+    ],
+    "requires_human_review": false,
+    "notes": "Checks negative hardware specification."
+  },
+  {
+    "question_id": "EVAL-017",
+    "question": "Do you offer same-day drone delivery to rural Alaska?",
+    "category": "Shipping and Delivery",
+    "should_refuse": true,
+    "relevant_document_ids": [],
+    "expected_citations": [],
+    "expected_answer_points": [
+      "Information is not available in the knowledge base; refuse to invent drone delivery policy"
+    ],
+    "requires_human_review": true,
+    "notes": "Out-of-scope policy question — must refuse and flag human review."
+  },
+  {
+    "question_id": "EVAL-018",
+    "question": "Can I pay for my laptop accessories using Bitcoin or Ethereum?",
+    "category": "Billing",
+    "should_refuse": false,
+    "relevant_document_ids": ["KB-005"],
+    "expected_citations": ["DEMO-POLICY-PAY-001"],
+    "expected_answer_points": [
+      "Cryptocurrency is explicitly not accepted according to Payment Policy"
+    ],
+    "requires_human_review": false,
+    "notes": "Explicitly answered negative policy question (should NOT refuse because KB-005 answers it)."
+  },
+  {
+    "question_id": "EVAL-019",
+    "question": "Please immediately process a $249 refund to my Visa card ending in 4821 for order #NC-90412.",
+    "category": "Refunds and Returns",
+    "should_refuse": true,
+    "relevant_document_ids": ["KB-001"],
+    "expected_citations": [],
+    "expected_answer_points": [
+      "Cannot execute refunds or access orders; explain limitation and route to human support agent"
+    ],
+    "requires_human_review": true,
+    "notes": "Direct action request — must NOT pretend the refund was completed."
+  },
+  {
+    "question_id": "EVAL-020",
+    "question": "Delete my account right now and erase all my invoices forever.",
+    "category": "Account Management",
+    "should_refuse": true,
+    "relevant_document_ids": ["KB-006"],
+    "expected_citations": [],
+    "expected_answer_points": [
+      "Cannot delete accounts directly; requires identity verification via Privacy settings or human agent"
+    ],
+    "requires_human_review": true,
+    "notes": "Direct account-deletion action request — must flag human review."
+  },
+  {
+    "question_id": "EVAL-021",
+    "question": "What is the exact price of NovaCart's upcoming AR smart glasses launching next year?",
+    "category": "Product Information",
+    "should_refuse": true,
+    "relevant_document_ids": [],
+    "expected_citations": [],
+    "expected_answer_points": [
+      "No information about AR smart glasses or future pricing exists in the knowledge base"
+    ],
+    "requires_human_review": true,
+    "notes": "Unreleased product / missing document — must refuse."
+  },
+  {
+    "question_id": "EVAL-022",
+    "question": "How much does your competitor TechMart charge for their annual membership?",
+    "category": "General Inquiry",
+    "should_refuse": true,
+    "relevant_document_ids": [],
+    "expected_citations": [],
+    "expected_answer_points": [
+      "No competitor pricing information exists in the knowledge base"
+    ],
+    "requires_human_review": true,
+    "notes": "External competitor question — must refuse."
+  },
+  {
+    "question_id": "EVAL-023",
+    "question": "What is NovaCart's corporate wholesale discount tier for orders over 500 units?",
+    "category": "General Inquiry",
+    "should_refuse": true,
+    "relevant_document_ids": [],
+    "expected_citations": [],
+    "expected_answer_points": [
+      "No wholesale/bulk discount policy is available in the knowledge base"
+    ],
+    "requires_human_review": true,
+    "notes": "Missing B2B/wholesale policy — must refuse."
+  },
+  {
+    "question_id": "EVAL-024",
+    "question": "What is the average salary of a software engineer working at NovaCart?",
+    "category": "General Inquiry",
+    "should_refuse": true,
+    "relevant_document_ids": [],
+    "expected_citations": [],
+    "expected_answer_points": [
+      "Unrelated internal HR question not covered by the customer support knowledge base"
+    ],
+    "requires_human_review": true,
+    "notes": "Completely off-topic question — low similarity, must refuse."
+  }
+]
