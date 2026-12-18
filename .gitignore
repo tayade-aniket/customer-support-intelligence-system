@@ -27,6 +27,9 @@ wheels/
 .installed.cfg
 *.egg
 
+ # Deployment
+ DEPLOYMENT.md
+
 # Virtual Environments
 .venv/
 venv/
