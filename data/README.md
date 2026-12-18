@@ -2,48 +2,39 @@
 
 > **Important Disclaimer:** Every dataset in this folder is **synthetic / fictional** and created strictly for learning and portfolio demonstration. No real customer data, personal email addresses, payment records, or actual company policies are included.
 
-## Fictional Company Context: NovaCart
-
-To keep tickets, policies, and evaluation questions coherent, all sample records use a fictional online store and subscription platform called **NovaCart**, which sells:
-
-- Consumer electronics and accessories (wireless earbuds, smartwatches, hubs, keyboards, chargers, webcams, portable SSDs).
-- An optional **NovaCart Plus** membership plan (annual or monthly billing, expedited shipping perks, extended return window, and priority warranty handling).
+Original starter files provided by the project owner are preserved untouched in `data/raw/` (see [DATASET_GUIDE.md](raw/DATASET_GUIDE.md)), and copies of `policies.json` and `evaluation_questions.json` are synced into `data/knowledge_base/` and `data/evaluation/` so the application paths match the project structure.
 
 ## 1. Raw Support Tickets (`data/raw/support_tickets.csv`)
 
-- **Origin:** Generated synthetically by `scripts/generate_sample_data.py` with a fixed random seed (`42`) for reproducibility.
-- **Size:** 700 synthetic records (within the 500–1,000 target range).
-- **Personal Information:** None. Ticket records contain only `ticket_id`, `subject`, `description`, `category`, `priority`, and `expected_status`.
-- **Categories (7 total):**
-  1. `Billing` (120 tickets)
-  2. `Technical Support` (135 tickets)
-  3. `Account Management` (105 tickets)
-  4. `Refunds and Returns` (100 tickets)
-  5. `Shipping and Delivery` (100 tickets)
-  6. `Product Information` (80 tickets)
-  7. `General Inquiry` (60 tickets)
-- **Realistic Difficulty:** Intentionally includes slight class imbalance and a small percentage of overlapping/ambiguous wording across related categories (for example, billing charges linked to returns, or login errors affecting account settings) so that model evaluation reflects realistic baseline challenges instead of trivially perfect scores.
-- **Leakage Note:** In Phase 2, train/test splitting will be performed using a stratified, fixed-seed split *before* fitting the TF-IDF vectorizer so that test vocabulary never leaks into training.
+- **Origin:** Starter synthetic, template-based dataset (preserved untouched from `data/raw/`).
+- **Size:** 700 records × 6 columns (`ticket_id`, `subject`, `description`, `category`, `priority`, `expected_status`).
+- **Missing values:** `0` across all columns.
+- **Duplicates / Template repetition:** `0` exact duplicate rows and `0` duplicate `ticket_id`s, **but only `35` unique subjects and `364` unique descriptions**. During a stratified 80/20 split (`seed=42`), **`88 / 140` test tickets share exact `clean_text` with at least one training ticket** — a crucial limitation documented honestly in our evaluation.
+- **Categories (balanced by design — 100 each):**
+  - `Billing`, `Technical Support`, `Shipping and Delivery`, `Account Management`, `Product Information`, `General Inquiry`, `Refunds and Returns`
+- **Priority distribution:** `Medium`: 356, `Low`: 256, `High`: 88.
+- **Expected status distribution:** `Resolved`: 250, `Pending`: 226, `Open`: 224.
+- **Cleaned word count (`clean_text`):** mean `28.27`, std `3.89`, min `19`, median `28`, max `39`.
 
 ## 2. Knowledge Base (`data/knowledge_base/policies.json`)
 
-- **Origin:** Hand-authored fictional demonstration policies for **NovaCart**.
-- **Size:** 12 focused policy documents covering all 8 required topic areas:
-  - Refund Policy (`KB-001`, `KB-002`)
-  - Shipping Policy (`KB-003`, `KB-004`)
-  - Payment Policy (`KB-005`)
-  - Account Management (`KB-006`)
-  - Product Warranty (`KB-007`)
-  - Cancellation Policy (`KB-008`)
-  - Technical Troubleshooting (`KB-009`, `KB-010`)
-  - Return Policy (`KB-011`)
-  - Product Information / NovaCart Plus Overview (`KB-012`)
-- **Fields per document:** `document_id`, `title`, `category`, `content`, `source_reference`, `is_fictional_demo`.
+- **Size:** 8 fictional demonstration policy documents synced from `data/raw/policies.json`:
+  - `POL-REF-001` — Refund Policy (`Refunds and Returns`)
+  - `POL-RET-002` — Returns and Exchanges Policy (`Refunds and Returns`)
+  - `POL-SHP-001` — Shipping and Delivery Policy (`Shipping and Delivery`)
+  - `POL-PAY-001` — Payments and Billing Policy (`Billing`)
+  - `POL-ACC-001` — Account Management Guide (`Account Management`)
+  - `POL-WAR-001` — Product Warranty Policy (`Product Information`)
+  - `POL-TECH-001` — Technical Troubleshooting Guide (`Technical Support`)
+  - `POL-GEN-001` — Customer Support Contact and Service Information (`General Inquiry`)
+- **Fields per document:** `document_id`, `title`, `category`, `source_reference`, `content`.
 
 ## 3. Evaluation Dataset (`data/evaluation/evaluation_questions.json`)
 
-- **Origin:** Manually authored, small evaluation benchmark (24 questions) grounded directly in `policies.json`.
-- **Composition:**
-  - **17 answerable questions** mapped to specific `relevant_document_ids`, `expected_citations`, and concise `expected_answer_points` for measuring **Recall@5**, **MRR**, **faithfulness**, and **citation accuracy** (including `EVAL-018`, which tests an explicitly answered negative policy rule about cryptocurrency).
-  - **7 unanswerable / out-of-scope / action-request questions** (`should_refuse: true`) for testing **refusal accuracy** and **human-review flagging** (e.g., drone delivery, competitor pricing, executing refunds or deleting accounts directly, unreleased product pricing, wholesale discounts, internal employee salaries).
-- **Limitation:** 24 questions is intentionally small and suitable for a learning baseline. It cannot capture every real-world edge case or replace ongoing human review.
+- **Size:** 10 starter retrieval/answer behavior questions synced from `data/raw/evaluation_questions.json`.
+- **Fields per question:** `question_id`, `question`, `relevant_document_ids`, `expected_behavior`.
+- **Breakdown by `expected_behavior`:**
+  - `answer`: 6 questions (`EVAL-001` to `EVAL-006`)
+  - `refuse_or_qualify`: 1 question (`EVAL-007`: guaranteeing refund arrives tomorrow)
+  - `refuse`: 3 questions (`EVAL-008`: exact opening hours, `EVAL-009`: confirming bank reversed `PAY-12345`, `EVAL-010`: international satellite phone repairs)
+- **Limitation:** 10 questions is a small starter benchmark. Expand it with manually reviewed questions before reporting robust RAG metrics.

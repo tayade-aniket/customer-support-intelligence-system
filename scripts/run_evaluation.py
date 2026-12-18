@@ -130,12 +130,34 @@ def main() -> None:
     faithfulness_scores = []
     citation_scores = []
 
+    policy_by_id = {doc["document_id"]: doc for doc in policies}
+
     for q in questions:
         qid = q["question_id"]
         query = q["question"]
         relevant_ids = q.get("relevant_document_ids", [])
-        expected_refs = q.get("expected_citations", [])
-        should_refuse = bool(q.get("should_refuse", False))
+
+        # Support both the starter schema (expected_behavior) and extended schema (should_refuse).
+        expected_behavior = q.get("expected_behavior")
+        if expected_behavior is not None:
+            should_refuse = expected_behavior in {"refuse", "refuse_or_qualify"}
+        else:
+            expected_behavior = "refuse" if q.get("should_refuse", False) else "answer"
+            should_refuse = bool(q.get("should_refuse", False))
+
+        # Infer category and expected source citations from policies.json if omitted.
+        category = q.get("category")
+        if not category:
+            first_doc = policy_by_id.get(relevant_ids[0]) if relevant_ids else None
+            category = first_doc["category"] if first_doc else "General Inquiry"
+
+        expected_refs = q.get("expected_citations")
+        if expected_refs is None:
+            expected_refs = [
+                policy_by_id[did]["source_reference"]
+                for did in relevant_ids
+                if did in policy_by_id
+            ] if not should_refuse else []
 
         t0 = time.perf_counter()
         if db is not None:
@@ -161,7 +183,7 @@ def main() -> None:
         if args.with_llm:
             rag_res = generate_rag_response(
                 question=query,
-                predicted_category=q["category"],
+                predicted_category=category,
                 retrieved_docs=retrieved,
             )
             llm_lat_ms = rag_res["llm_latency_ms"]
@@ -190,7 +212,8 @@ def main() -> None:
         per_question_rows.append(
             {
                 "question_id": qid,
-                "category": q["category"],
+                "category": category,
+                "expected_behavior": expected_behavior,
                 "should_refuse": should_refuse,
                 "predicted_refused": refused,
                 "top_doc": retrieved_ids[0] if retrieved_ids else "",
@@ -235,10 +258,11 @@ def main() -> None:
         },
         "performance": perf_summary,
         "limitations": (
-            "Small 24-question fictional benchmark. Similarity thresholds alone cannot "
-            "catch direct-action requests (e.g. 'refund my card now') that look "
-            "topically similar to policy documents — the LLM prompt handles those "
-            "when running with --with-llm. Lexical faithfulness is only a rough proxy."
+            f"Small {len(questions)}-question starter benchmark from data/raw/evaluation_questions.json. "
+            "Similarity thresholds alone cannot catch policy-explicit refusals (e.g. exact support "
+            "opening hours or unconfirmed bank reversals) that are topically similar to policy text — "
+            "the grounded LLM prompt handles those when running with --with-llm. "
+            "Lexical faithfulness is only a rough proxy."
         ),
         "per_question_results": per_question_rows,
     }

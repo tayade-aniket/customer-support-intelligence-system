@@ -108,11 +108,11 @@ Using **Render** (or a similar Python host such as **Railway**):
 
 - [ ] Frontend loads cleanly with dark SaaS styling.
 - [ ] Backend `/health` returns `status: "healthy"`.
-- [ ] Database connection works and `knowledge_base` contains 12 policies.
+- [ ] Database connection works and `knowledge_base` contains 8 policies (`POL-*`).
 - [ ] Submitting a test ticket returns a Ticket ID and predicted category.
 - [ ] Semantic retrieval returns top 5 relevant policy documents.
-- [ ] Answerable questions return a grounded response with `DEMO-POLICY-*` citations.
-- [ ] Out-of-scope questions (e.g., *"drone delivery to Alaska"*) are refused and flagged for human review.
+- [ ] Answerable questions return a grounded response with `Demonstration Knowledge Base` citations.
+- [ ] Out-of-scope or unsupported questions (e.g., *"international satellite phone repairs"* or *"exact opening hours"*) are refused and flagged for human review.
 - [ ] Ticket History shows the submitted ticket and its saved answer.
 - [ ] Evaluation page displays classifier and retrieval metrics.
 

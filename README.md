@@ -40,7 +40,7 @@ Support agents spend significant time reading tickets, categorizing issues, sear
 
 - **Ticket Submission & Storage:** FastAPI endpoint (`POST /tickets`) with Pydantic validation and PostgreSQL persistence.
 - **ML Ticket Classification:** Scikit-learn `TF-IDF + Logistic Regression` pipeline saved with Joblib, reporting predicted category, uncalibrated score, and uncertainty flag.
-- **Fictional Knowledge Base:** 12 demonstration policy documents for a fictional store (**NovaCart**) covering Refund, Shipping, Payment, Account Management, Warranty, Cancellation, Technical Troubleshooting, Return, and Product Information.
+- **Fictional Knowledge Base:** 8 demonstration policy documents (`POL-REF-001` through `POL-GEN-001`) covering Refund, Returns & Exchanges, Shipping & Delivery, Payments & Billing, Account Management, Product Warranty, Technical Troubleshooting, and General Support Contact.
 - **Semantic Search (`pgvector`):** Local `sentence-transformers` (`all-MiniLM-L6-v2`, 384-dim) embeddings stored in PostgreSQL with cosine-distance top-5 retrieval.
 - **Evidence-Gated RAG:** Strict grounding prompt, Pydantic-validated JSON output via `google-genai` Interactions API, citation sanitization, and standardized refusal message.
 - **Human-Review Indicator:** Flags tickets automatically on classifier uncertainty, low retrieval similarity, LLM errors, missing citations, or direct-action requests.
@@ -91,7 +91,7 @@ No agent frameworks (LangChain/LangGraph/CrewAI), Redis, Kafka, Celery, or React
 flowchart LR
     Data["Synthetic Tickets CSV\n(n=700)"] --> Clean["Text Cleaning\n& Stratified Split"]
     Clean --> ML["TF-IDF + LogReg\n(ticket_classifier.joblib)"]
-    KB["Fictional Policies JSON\n(12 Docs)"] --> Emb["Sentence Transformers\n(all-MiniLM-L6-v2)"]
+    KB["Fictional Policies JSON\n(8 Docs: POL-*)"] --> Emb["Sentence Transformers\n(all-MiniLM-L6-v2)"]
     Emb --> PG["PostgreSQL + pgvector\n(Tickets, KB, Evals)"]
 
     User["Streamlit UI\n(5 Pages)"] --> API["FastAPI Backend"]
@@ -139,8 +139,8 @@ customer/
 │   ├── README.md                    # Synthetic data & fictional-brand disclaimers
 │   ├── raw/support_tickets.csv      # 700 synthetic tickets
 │   ├── processed/                   # Cleaned CSV written by train_classifier.py
-│   ├── knowledge_base/policies.json # 12 fictional NovaCart demo policies
-│   └── evaluation/evaluation_questions.json # 24 manually authored eval questions
+│   ├── knowledge_base/policies.json # 8 fictional demo policies (synced from data/raw/)
+│   └── evaluation/evaluation_questions.json # 10 starter eval questions (synced from data/raw/)
 ├── models/                          # ticket_classifier.joblib + classifier_metrics.json (gitignored)
 ├── notebooks/01_ticket_analysis.ipynb
 ├── reports/                         # evaluation_report.json & .csv (gitignored)
@@ -169,21 +169,23 @@ customer/
 
 ## 9. Dataset and Exploratory Data Analysis
 
-- **Source:** **Synthetic** dataset generated deterministically (`seed=42`) by `scripts/generate_sample_data.py` for the fictional **NovaCart** store. Contains zero real customer data or PII.
+- **Source:** **Synthetic**, template-based starter dataset provided in `data/raw/` (see [data/raw/DATASET_GUIDE.md](data/raw/DATASET_GUIDE.md)). Contains zero real customer data or PII.
 - **Size:** 700 tickets (`ticket_id`, `subject`, `description`, `category`, `priority`, `expected_status`).
-- **Missing values:** `0` missing values across all columns (checked in `train_classifier.py`).
-- **Cleaned word count (`clean_text`):** mean `38.28`, std `5.54`, min `26`, median `38`, max `58` words.
-- **Category distribution (moderate imbalance):**
-  - `Technical Support`: 135 (19.3%)
-  - `Billing`: 120 (17.1%)
-  - `Account Management`: 105 (15.0%)
-  - `Refunds and Returns`: 100 (14.3%)
+- **Missing values & duplicates:** `0` missing values, `0` exact duplicate rows, `0` duplicate `ticket_id`s.
+- **Template repetition check (important!):** Only **`35` unique subjects** and **`364` unique descriptions** exist across the 700 tickets. During the stratified 80/20 split (`random_state=42`), **`88 / 140` test tickets share exact `clean_text` with at least one training ticket**.
+- **Cleaned word count (`clean_text`):** mean `28.27`, std `3.89`, min `19`, median `28`, max `39` words.
+- **Category distribution (balanced by design — 100 per category):**
+  - `Billing`: 100 (14.3%)
+  - `Technical Support`: 100 (14.3%)
   - `Shipping and Delivery`: 100 (14.3%)
-  - `Product Information`: 80 (11.4%)
-  - `General Inquiry`: 60 (8.6%)
-- **Priority distribution:** `Medium`: 304, `Low`: 205, `High`: 191.
-- **Preprocessing:** Lowercasing, URL/email removal, punctuation normalization (preserving numbers like `30`, `14`, `2fa`), and whitespace collapsing.
-- **Train/Test split:** Stratified 80/20 split (`560` train / `140` test, `random_state=42`) performed **before** fitting `TfidfVectorizer` to prevent data leakage.
+  - `Account Management`: 100 (14.3%)
+  - `Product Information`: 100 (14.3%)
+  - `General Inquiry`: 100 (14.3%)
+  - `Refunds and Returns`: 100 (14.3%)
+- **Priority distribution:** `Medium`: 356, `Low`: 256, `High`: 88.
+- **Expected status distribution:** `Resolved`: 250, `Pending`: 226, `Open`: 224.
+- **Preprocessing:** Lowercasing, URL/email removal, punctuation normalization (preserving numbers like `30`, `25`, `75`), and whitespace collapsing.
+- **Train/Test split:** Stratified 80/20 split (`560` train / `140` test, `random_state=42`) performed **before** fitting `TfidfVectorizer` to prevent vocabulary leakage.
 
 ---
 
@@ -197,7 +199,7 @@ customer/
   - **Recall (weighted):** `1.0000`
   - **F1-score (weighted / macro):** `1.0000` / `1.0000`
   - **Misclassified:** `0 / 140`
-- **Honest limitation:** This `1.0000` score reflects how clean and lexically separable the **synthetic templated dataset** is — real customer support tickets contain typos, slang, screenshots, and mixed intents where traditional baselines typically score much lower. In addition, `LogisticRegression.predict_proba()` outputs **uncalibrated model scores**, not true probabilities.
+- **Honest limitation:** This `1.0000` score reflects template repetition (`35` unique subjects, `88/140` exact `clean_text` overlap between test and train) rather than expected accuracy on messy real-world tickets. For example, an out-of-template billing phrasing (*"Charged twice on my credit card..."*) still predicted `Billing`, but with an uncalibrated score of **`0.3577`** (flagged as uncertain below `0.45`). `LogisticRegression.predict_proba()` outputs **uncalibrated model scores**, not true probabilities.
 
 ---
 
@@ -220,10 +222,10 @@ Workflow: `Customer Question → Query Embedding → Top-5 Retrieval → Similar
 
 ```json
 {
-  "answer": "Physical products purchased from NovaCart are eligible for a full refund within 30 calendar days of delivery (45 days for NovaCart Plus members), in unused or gently tested condition with original packaging.",
+  "answer": "Customers may request a refund within 30 calendar days of delivery for eligible purchases. Items must be unused and returned in original packaging unless damaged or incorrect.",
   "category": "Refunds and Returns",
   "support_status": "supported",
-  "citations": ["DEMO-POLICY-REFUND-001"],
+  "citations": ["Refund Policy - Demonstration Knowledge Base"],
   "requires_human_review": false,
   "refusal_reason": null
 }
@@ -253,12 +255,12 @@ Run `python scripts/run_evaluation.py` (uses live `pgvector` when PostgreSQL is 
 |---|---|---|
 | Classification Accuracy | `1.0000` | Synthetic test set (`n=140`) — optimistic |
 | Classification F1 (wt / macro) | `1.0000` / `1.0000` | Synthetic test set (`n=140`) |
-| **Recall@5** | **`1.0000`** | `19` questions with mapped `relevant_document_ids` |
-| **MRR** | **`0.9254`** | Real `all-MiniLM-L6-v2` cosine ranking |
-| **Refusal Accuracy (gate only)** | **`0.6667`** | Threshold `0.40` alone, **without LLM** (`16/24` correct) |
+| **Recall@5** | **`1.0000`** | `9` questions with mapped `relevant_document_ids` |
+| **MRR** | **`0.9259`** | Real `all-MiniLM-L6-v2` cosine ranking (`8/9` at rank #1) |
+| **Refusal Accuracy (gate only)** | **`0.6000`** | Threshold `0.40` alone, **without LLM** (`6/10` correct) |
 | Faithfulness | `Unavailable` | Run `scripts/run_evaluation.py --with-llm` with `GEMINI_API_KEY` |
 | Citation Accuracy | `Unavailable` | Run `scripts/run_evaluation.py --with-llm` with `GEMINI_API_KEY` |
-| Avg Retrieval Latency | **`56.25 ms`** | Local CPU embedding + cosine ranking (`n=24`) |
+| Avg Retrieval Latency | **`136.34 ms`** | Local CPU embedding + cosine ranking (`n=10`) |
 | Estimated Cost / Query | `Unavailable` | No live LLM calls made; pricing env vars intentionally blank |
 
 ---
@@ -269,12 +271,10 @@ Real observations from `reports/evaluation_report.json`:
 
 | Case | Question | What Happened | Why & How to Improve |
 |---|---|---|---|
-| **False refusal (short hardware query)** | `EVAL-011`: *"Only my left AuraBud is playing audio. How do I fix it?"* | Ranked `KB-010` **#1**, but similarity was **`0.2630`** (< `0.40`), so threshold gate refused it. | Short symptom queries score lower against long multi-topic docs. Chunking policies by section or tuning threshold lowers false refusals. |
-| **False refusal (negative spec)** | `EVAL-016`: *"Can I wear PulseWatch while scuba diving?"* | Ranked `KB-012` **#1**, similarity **`0.2962`**. | Single-sentence question embedded against a long overview doc dilutes cosine similarity. |
-| **Borderline threshold miss** | `EVAL-006`: *"I see two pending charges on my card after checkout..."* | Ranked `KB-005` **#1**, similarity **`0.3929`** (just `0.0071` below `0.40`). | Shows threshold sensitivity; tuning on a larger dev set helps. |
-| **Sub-optimal rank (`RR = 0.25`)** | `EVAL-018`: *"Can I pay for my laptop accessories using Bitcoin or Ethereum?"* | `KB-005` (Payment Policy) ranked **#4** behind hardware/product docs (`top_sim = 0.2971`). | Mentioning *"laptop accessories"* pulled product docs upward. |
-| **False accept (out-of-scope)** | `EVAL-021` (AR smart glasses) & `EVAL-023` (wholesale tier) | Scored **`0.4967`** and **`0.4952`** (> `0.40`) despite missing policy docs. | Topic overlap ("NovaCart", "orders", "pricing") fools similarity thresholds; the grounded LLM prompt must catch and refuse these. |
-| **Direct action request** | `EVAL-019` (refund card now) & `EVAL-020` (delete account now) | Scored `0.4334` and `0.4273` (> `0.40`). | Action intent looks topically similar to policy text; prompt instructs LLM to return `action_requires_human`. |
+| **False refusal + rank #3 (`RR = 0.3333`)** | `EVAL-003`: *"I received a damaged product. How should I report it?"* | `POL-WAR-001` (Warranty) ranked #1 at **`0.3760`** (< `0.40`); expected `POL-RET-002` / `POL-REF-001` appeared at rank #3. | *"Damaged product"* matched warranty phrasing closely. Lowering threshold slightly or expanding examples improves recall at rank #1. |
+| **Refusal-vs-qualify overlap** | `EVAL-007`: *"Can support guarantee that my refund will arrive tomorrow?"* | `POL-REF-001` ranked #1 at **`0.5842`** (> `0.40`), so threshold gate passed it. | The policy IS relevant, so the LLM grounding prompt must explain processing depends on the payment provider and refuse to guarantee tomorrow's arrival. |
+| **Unconfirmed transaction request** | `EVAL-009`: *"Can you confirm that my bank has reversed transaction PAY-12345?"* | `POL-PAY-001` ranked #1 at **`0.4209`** (> `0.40`). | Policy explicitly forbids claiming reversals without confirmation — requires the LLM prompt + human-review flag (`action_requires_human`). |
+| **False accept (out-of-scope)** | `EVAL-010`: *"What is the company's policy for international satellite phone repairs?"* | `POL-WAR-001` scored **`0.4187`** (> `0.40`) despite no matching policy. | The word *"repairs"* overlaps with warranty wording, proving similarity thresholds alone cannot block every out-of-scope question. |
 
 ---
 
@@ -355,9 +355,9 @@ See [DEPLOYMENT.md](DEPLOYMENT.md) for beginner-friendly deployment steps coveri
 
 ## 21. Limitations
 
-- **Synthetic dataset:** `support_tickets.csv` is generated from templates; classifier accuracy (`1.0000`) is optimistic.
-- **Small knowledge base & eval set:** 12 fictional policies and 24 eval questions cannot cover real-world support complexity.
-- **Similarity threshold trade-offs:** Measured gate-only refusal accuracy is `0.6667` — too strict for short specific queries and too loose for out-of-scope policy questions.
+- **Synthetic template dataset:** `support_tickets.csv` has 35 unique subjects and 88/140 exact `clean_text` overlap between test and train, making `1.0000` classifier accuracy optimistic.
+- **Small knowledge base & eval set:** 8 fictional policies and 10 starter eval questions cannot cover real-world support complexity.
+- **Similarity threshold trade-offs:** Measured gate-only refusal accuracy is `0.6000` (`6/10`) — too strict for `EVAL-003` (`0.3760`) and too loose for out-of-scope `EVAL-010` (`0.4187`).
 - **Live LLM evaluation pending:** Faithfulness and citation accuracy require running `--with-llm` with a `GEMINI_API_KEY`.
 - **No authentication / PII redaction:** Suitable strictly as a portfolio demo, not for real customer records.
 - **Uncalibrated ML scores:** `LogisticRegression.predict_proba()` outputs are not guaranteed probabilities.
@@ -389,15 +389,15 @@ This project shows practical end-to-end applied AI fundamentals: **data cleaning
 7. **How are Recall@5 and MRR calculated?** Recall@5 checks whether a relevant doc appears anywhere in the top 5; MRR averages `1 / rank` of the first relevant doc so higher rankings earn more credit.
 8. **How do you evaluate faithfulness?** We include a transparent lexical-overlap proxy and expected answer points, while clearly noting that word overlap alone cannot prove truthfulness.
 9. **What happens when no relevant document is retrieved?** The app skips the LLM call, returns a standardized refusal message, and marks the ticket for human review.
-10. **What are the main limitations?** Synthetic data causes optimistic classifier scores, the eval set has only 24 questions, cosine similarity alone gives `0.6667` gate-only refusal accuracy, and there is no login/auth system for real customer data.
+10. **What are the main limitations?** Synthetic template repetition (`88/140` test/train text overlap) inflates classifier scores, the starter eval set has only 10 questions, cosine similarity alone gives `0.6000` gate-only refusal accuracy, and there is no login/auth system for real customer data.
 
 ---
 
 ## 24. Author
 
-- **GitHub:** `<your-github-link>`
-- **LinkedIn:** `<your-linkedin-link>`
-- **Portfolio:** `<your-portfolio-link>`
+- **GitHub:** `https://github.com/tayade-aniket`
+- **LinkedIn:** `https://www.linkedin.com/in/aniket-g-tayade/`
+- **Portfolio:** `https://aniket-tayade-nine.vercel.app/`
 
 ---
 

@@ -15,19 +15,19 @@ def test_cosine_similarity_basic_vectors() -> None:
 def test_retrieve_from_in_memory_docs_ranks_highest_first() -> None:
     docs = [
         {
-            "document_id": "KB-001",
+            "document_id": "POL-REF-001",
             "title": "Refund Policy",
             "category": "Refunds and Returns",
-            "source_reference": "DEMO-REFUND",
-            "content": "30-day refund window.",
+            "source_reference": "Refund Policy - Demonstration Knowledge Base",
+            "content": "Customers may request a refund within 30 calendar days of delivery.",
             "embedding": [0.9, 0.1, 0.0],
         },
         {
-            "document_id": "KB-003",
-            "title": "Shipping Policy",
+            "document_id": "POL-SHP-001",
+            "title": "Shipping and Delivery Policy",
             "category": "Shipping and Delivery",
-            "source_reference": "DEMO-SHIP",
-            "content": "4 to 6 business days.",
+            "source_reference": "Shipping Policy - Demonstration Knowledge Base",
+            "content": "Standard delivery usually takes 3 to 7 business days after dispatch.",
             "embedding": [0.0, 0.0, 1.0],
         },
     ]
@@ -39,7 +39,7 @@ def test_retrieve_from_in_memory_docs_ranks_highest_first() -> None:
         query_embedding=[1.0, 0.0, 0.0],
     )
     assert len(results) == 2
-    assert results[0]["document_id"] == "KB-001"
+    assert results[0]["document_id"] == "POL-REF-001"
     assert results[0]["meets_threshold"] is True
     assert results[1]["meets_threshold"] is False
 

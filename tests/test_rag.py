@@ -12,11 +12,11 @@ from app.services.rag import (
 
 SAMPLE_DOCS = [
     {
-        "document_id": "KB-001",
+        "document_id": "POL-REF-001",
         "title": "Refund Policy",
         "category": "Refunds and Returns",
-        "source_reference": "DEMO-POLICY-REFUND-001",
-        "content": "Physical products are refundable within 30 calendar days.",
+        "source_reference": "Refund Policy - Demonstration Knowledge Base",
+        "content": "Customers may request a refund within 30 calendar days of delivery for eligible purchases.",
         "similarity_score": 0.78,
         "meets_threshold": True,
     }
@@ -32,7 +32,7 @@ def test_rag_refuses_without_calling_llm_when_evidence_is_weak() -> None:
 
     weak_docs = [{**SAMPLE_DOCS[0], "similarity_score": 0.15, "meets_threshold": False}]
     result = generate_rag_response(
-        question="What is the salary of a NovaCart engineer?",
+        question="What is the company's policy for international satellite phone repairs?",
         predicted_category="General Inquiry",
         retrieved_docs=weak_docs,
         threshold=0.40,
@@ -48,24 +48,24 @@ def test_rag_refuses_without_calling_llm_when_evidence_is_weak() -> None:
 def test_rag_returns_validated_response_and_strips_fake_citations() -> None:
     def fake_llm(system_prompt: str, user_prompt: str):
         payload = {
-            "answer": "Physical items can be refunded within 30 calendar days.",
+            "answer": "Customers may request a refund within 30 calendar days of delivery.",
             "category": "Refunds and Returns",
             "support_status": "supported",
-            "citations": ["DEMO-POLICY-REFUND-001", "INVENTED-POLICY-999"],
+            "citations": ["Refund Policy - Demonstration Knowledge Base", "INVENTED-POLICY-999"],
             "requires_human_review": False,
             "refusal_reason": None,
         }
         return json.dumps(payload), 120, 45
 
     result = generate_rag_response(
-        question="How many days for a refund?",
+        question="How long do I have to request a refund after delivery?",
         predicted_category="Refunds and Returns",
         retrieved_docs=SAMPLE_DOCS,
         threshold=0.40,
         llm_callable=fake_llm,
     )
     assert result["support_status"] == "supported"
-    assert result["citations"] == ["DEMO-POLICY-REFUND-001"]
+    assert result["citations"] == ["Refund Policy - Demonstration Knowledge Base"]
     assert result["requires_human_review"] is False
 
 

@@ -90,20 +90,21 @@ def test_submit_retrieve_and_generate_ticket_flow() -> None:
     )
     assert bad.status_code == 422
 
-    # 2. Valid submission
+    # 2. Valid submission (matches Billing domain phrasing cleanly)
     created = client.post(
         "/tickets",
         json={
             "customer_name": "Alex Rivera",
             "customer_email": "alex@example.com",
-            "subject": "Charged twice on my credit card",
-            "description": "I see two identical pending charges for my order yesterday.",
+            "subject": "Payment receipt request",
+            "description": "I completed a payment for order ORD-3156, but I have not received a receipt. Could you send me the invoice?",
         },
     )
     assert created.status_code == 201
     ticket = created.json()
     ticket_id = ticket["ticket_id"]
     assert ticket["predicted_category"] == "Billing"
+    assert ticket["is_category_uncertain"] is False
 
     # 3. List tickets
     listed = client.get("/tickets")
@@ -118,20 +119,20 @@ def test_submit_retrieve_and_generate_ticket_flow() -> None:
     # 5. Generate response with mocked retriever + mocked RAG
     mock_docs = [
         {
-            "document_id": "KB-005",
-            "title": "Payment Policy",
+            "document_id": "POL-PAY-001",
+            "title": "Payments and Billing Policy",
             "category": "Billing",
-            "source_reference": "DEMO-POLICY-PAY-001",
-            "content": "Wait 2 to 3 business days for duplicate pending holds to clear.",
+            "source_reference": "Payments and Billing - Demonstration Knowledge Base",
+            "content": "Support should review transaction references before confirming the cause of a duplicate charge.",
             "similarity_score": 0.81,
             "meets_threshold": True,
         }
     ]
     mock_rag = {
-        "answer": "Please wait 2 to 3 business days for authorization holds to clear.",
+        "answer": "Support will review the transaction references before confirming the cause.",
         "category": "Billing",
         "support_status": "supported",
-        "citations": ["DEMO-POLICY-PAY-001"],
+        "citations": ["Payments and Billing - Demonstration Knowledge Base"],
         "requires_human_review": False,
         "refusal_reason": None,
         "llm_latency_ms": 120.5,
@@ -148,5 +149,5 @@ def test_submit_retrieve_and_generate_ticket_flow() -> None:
     assert generated.status_code == 200
     gen_body = generated.json()
     assert gen_body["support_status"] == "supported"
-    assert gen_body["citations"] == ["DEMO-POLICY-PAY-001"]
+    assert gen_body["citations"] == ["Payments and Billing - Demonstration Knowledge Base"]
     assert gen_body["status"] == "Answered"

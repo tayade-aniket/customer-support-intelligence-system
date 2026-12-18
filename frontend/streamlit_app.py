@@ -50,7 +50,7 @@ with col2:
         <div class="saas-card">
             <span class="badge badge-cyan">Step 2 · Vector Search</span>
             <h4>Semantic Retrieval</h4>
-            <p class="muted">Sentence Transformers + PostgreSQL pgvector retrieve the top 5 matching fictional NovaCart policies.</p>
+            <p class="muted">Sentence Transformers + PostgreSQL pgvector retrieve the top 5 matching demonstration policy documents.</p>
         </div>
         """,
         unsafe_allow_html=True,
@@ -77,6 +77,6 @@ else:
     h2.metric("PostgreSQL", "Connected" if health["database_connected"] else "Offline")
     h3.metric("Classifier Model", "Ready" if health["classifier_model_loaded"] else "Missing")
     h4.metric("Gemini API Key", "Configured" if health["gemini_api_key_configured"] else "Not Set")
-    st.caption(f"Connected API: `{get_backend_url()}` · All policies are fictional NovaCart demonstration documents.")
+    st.caption(f"Connected API: `{get_backend_url()}` · All policies are fictional demonstration documents.")
 
 st.info("Use the sidebar navigation to open **Dashboard**, **Submit Ticket**, **Ticket History**, **Knowledge Base**, or **Evaluation**.")

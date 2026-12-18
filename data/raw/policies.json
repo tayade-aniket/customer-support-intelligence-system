@@ -1,0 +1,58 @@
+[
+  {
+    "document_id": "POL-REF-001",
+    "title": "Refund Policy",
+    "category": "Refunds and Returns",
+    "source_reference": "Refund Policy - Demonstration Knowledge Base",
+    "content": "Customers may request a refund within 30 calendar days of delivery for eligible purchases. Items must be unused and returned in their original packaging unless they arrived damaged or incorrect. Refund requests are reviewed by the support team. Once approved, refunds are sent to the original payment method. Processing time depends on the payment provider. This is a fictional demonstration policy."
+  },
+  {
+    "document_id": "POL-RET-002",
+    "title": "Returns and Exchanges Policy",
+    "category": "Refunds and Returns",
+    "source_reference": "Returns and Exchanges - Demonstration Knowledge Base",
+    "content": "Eligible items can be returned within 30 calendar days after delivery. Customers should contact support with their order number and reason for return to receive return instructions. Items received damaged or incorrect should be reported to support with a description and, where possible, photographs. Exchanges are subject to stock availability. This is a fictional demonstration policy."
+  },
+  {
+    "document_id": "POL-SHP-001",
+    "title": "Shipping and Delivery Policy",
+    "category": "Shipping and Delivery",
+    "source_reference": "Shipping Policy - Demonstration Knowledge Base",
+    "content": "Standard delivery usually takes 3 to 7 business days after dispatch. Tracking details are shared when an order is dispatched. Tracking updates may take up to 48 hours to appear. If an order is marked delivered but cannot be found, customers should check nearby safe locations and contact support so the delivery can be investigated. Address changes may not be possible after dispatch. This is a fictional demonstration policy."
+  },
+  {
+    "document_id": "POL-PAY-001",
+    "title": "Payments and Billing Policy",
+    "category": "Billing",
+    "source_reference": "Payments and Billing - Demonstration Knowledge Base",
+    "content": "Payments are processed using the payment method selected at checkout. Customers can request an invoice or payment receipt from support by providing their order number. If a customer notices a duplicate or unrecognized charge, support should review the transaction references before confirming the cause. The system must not promise a refund or claim a charge has been reversed without confirmation. This is a fictional demonstration policy."
+  },
+  {
+    "document_id": "POL-ACC-001",
+    "title": "Account Management Guide",
+    "category": "Account Management",
+    "source_reference": "Account Help - Demonstration Knowledge Base",
+    "content": "Customers can update available profile details from Account Settings. To change a registered email address or recover account access, customers may need to complete an identity verification step. Password reset links should be requested from the sign-in page. If a reset email does not arrive, customers should check spam or junk folders and then contact support. This is a fictional demonstration policy."
+  },
+  {
+    "document_id": "POL-WAR-001",
+    "title": "Product Warranty Policy",
+    "category": "Product Information",
+    "source_reference": "Warranty Information - Demonstration Knowledge Base",
+    "content": "Eligible products include a limited 12-month warranty covering manufacturing defects under normal use. Accidental damage, unauthorized repairs, and normal wear may not be covered. Customers should provide proof of purchase and a description of the issue when contacting support. Warranty eligibility must be confirmed by the support team. This is a fictional demonstration policy."
+  },
+  {
+    "document_id": "POL-TECH-001",
+    "title": "Technical Troubleshooting Guide",
+    "category": "Technical Support",
+    "source_reference": "Technical Support Guide - Demonstration Knowledge Base",
+    "content": "For common application issues, customers can first try refreshing the page, checking their internet connection, updating the application, and signing out and back in. Customers should record any displayed error code. If the issue continues, they should contact support with their device, operating system, application version, and steps to reproduce the issue. This is a fictional demonstration policy."
+  },
+  {
+    "document_id": "POL-GEN-001",
+    "title": "Customer Support Contact and Service Information",
+    "category": "General Inquiry",
+    "source_reference": "General Help - Demonstration Knowledge Base",
+    "content": "Customers can contact the support team through the support form in the application. When submitting a request, they should include a clear subject and a description of the issue. Support availability and response times are not specified in this demonstration knowledge base. The assistant must not invent business hours or guaranteed response times. This is a fictional demonstration policy."
+  }
+]

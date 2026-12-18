@@ -421,6 +421,13 @@ def generate_tickets(seed: int = RANDOM_SEED) -> list[dict[str, str]]:
 
 
 def main() -> None:
+    if OUTPUT_PATH.exists() and "--force" not in __import__("sys").argv:
+        print(
+            f"SKIPPED: '{OUTPUT_PATH}' already exists. "
+            "Pass --force only if you intentionally want to overwrite your dataset."
+        )
+        return
+
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     rows = generate_tickets()
 

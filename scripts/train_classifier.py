@@ -151,6 +151,17 @@ def main() -> None:
         stratify=df["category"],
     )
 
+    # Check template repetition / exact cleaned-text overlap between train and test.
+    duplicate_rows = int(df.duplicated().sum())
+    unique_subjects = int(df["subject"].nunique())
+    unique_descriptions = int(df["description"].nunique())
+    exact_overlap_count = int(sum(text in set(X_train) for text in X_test))
+    print(
+        f"Duplicate rows: {duplicate_rows} | Unique subjects: {unique_subjects} | "
+        f"Unique descriptions: {unique_descriptions} | "
+        f"Exact clean_text overlap (test in train): {exact_overlap_count}/{len(X_test)}"
+    )
+
     pipeline = build_pipeline()
     pipeline.fit(X_train, y_train)
 
@@ -187,6 +198,10 @@ def main() -> None:
         "total_samples": int(len(df)),
         "train_samples": int(len(X_train)),
         "test_samples": int(len(X_test)),
+        "duplicate_rows": duplicate_rows,
+        "unique_subjects": unique_subjects,
+        "unique_descriptions": unique_descriptions,
+        "exact_clean_text_overlap_test_in_train": exact_overlap_count,
         "random_state": RANDOM_STATE,
         "accuracy": round(accuracy, 4),
         "precision_weighted": round(precision_weighted, 4),

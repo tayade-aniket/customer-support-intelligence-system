@@ -1,4 +1,4 @@
-"""Page 4: Search and filter the fictional NovaCart knowledge-base policies."""
+"""Page 4: Search and filter the fictional demonstration knowledge-base policies."""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ st.set_page_config(page_title="Knowledge Base | Support Intelligence", page_icon
 apply_custom_theme()
 
 st.title("Knowledge Base")
-st.caption("Fictional demonstration policies for NovaCart stored in PostgreSQL with pgvector embeddings.")
+st.caption("Fictional demonstration policy documents stored in PostgreSQL with pgvector embeddings.")
 
 docs, err = api_get("/knowledge-base")
 if err:

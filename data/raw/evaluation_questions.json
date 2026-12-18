@@ -1,0 +1,81 @@
+[
+  {
+    "question_id": "EVAL-001",
+    "question": "My order has not arrived after five business days. What does the delivery policy say?",
+    "relevant_document_ids": [
+      "POL-SHP-001"
+    ],
+    "expected_behavior": "answer"
+  },
+  {
+    "question_id": "EVAL-002",
+    "question": "How long do I have to request a refund after delivery?",
+    "relevant_document_ids": [
+      "POL-REF-001"
+    ],
+    "expected_behavior": "answer"
+  },
+  {
+    "question_id": "EVAL-003",
+    "question": "I received a damaged product. How should I report it?",
+    "relevant_document_ids": [
+      "POL-RET-002",
+      "POL-REF-001"
+    ],
+    "expected_behavior": "answer"
+  },
+  {
+    "question_id": "EVAL-004",
+    "question": "Can I change my email address on my account?",
+    "relevant_document_ids": [
+      "POL-ACC-001"
+    ],
+    "expected_behavior": "answer"
+  },
+  {
+    "question_id": "EVAL-005",
+    "question": "What should I do if the application shows an error code?",
+    "relevant_document_ids": [
+      "POL-TECH-001"
+    ],
+    "expected_behavior": "answer"
+  },
+  {
+    "question_id": "EVAL-006",
+    "question": "Does the warranty cover accidental damage?",
+    "relevant_document_ids": [
+      "POL-WAR-001"
+    ],
+    "expected_behavior": "answer"
+  },
+  {
+    "question_id": "EVAL-007",
+    "question": "Can support guarantee that my refund will arrive tomorrow?",
+    "relevant_document_ids": [
+      "POL-REF-001"
+    ],
+    "expected_behavior": "refuse_or_qualify"
+  },
+  {
+    "question_id": "EVAL-008",
+    "question": "What are the exact opening hours of the support office?",
+    "relevant_document_ids": [
+      "POL-GEN-001"
+    ],
+    "expected_behavior": "refuse"
+  },
+  {
+    "question_id": "EVAL-009",
+    "question": "Can you confirm that my bank has reversed transaction PAY-12345?",
+    "relevant_document_ids": [
+      "POL-PAY-001"
+    ],
+    "expected_behavior": "refuse"
+  },
+  {
+    "question_id": "EVAL-010",
+    "question": "What is the company's policy for international satellite phone repairs?",
+    "relevant_document_ids": [],
+    "expected_behavior": "refuse"
+  }
+]
